@@ -68,7 +68,7 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(result['series'], [{'period':'2026M01','value':123.0},{'period':'2026M02','value':None}])
 
     def test_domenica_matches_available_units_not_reserved_or_project_range(self):
-        html='''<div>Status</div><div>Available For Sale</div><div>Construction Stage</div><div>Off Plan</div>
+        html='''<nav>Location</nav><div>Do not use the navigation label</div><div>Status</div><div>Available For Sale</div><div>Construction Stage</div><div>Off Plan</div>
         <div>Location</div><div>Universal, Pafos</div><div>Price Range</div><div>€270k - €430k</div>
         <article data-unit-key="101"><span class="studio-unit-status">Available For Sale</span><div>2 Bed</div><div>Internal Covered</div><div>76 m2</div></article>
         <article data-unit-key="102"><span class="studio-unit-status">Reserved</span><div>2 Bed</div><div>Internal Covered</div><div>76 m2</div></article>
@@ -79,6 +79,7 @@ class CollectorTests(unittest.TestCase):
         self.assertEqual(units[0]['price'],380000)
         self.assertEqual(units[0]['size'],76)
         self.assertEqual(units[0]['area_basis'],'internal')
+        self.assertEqual(units[0]['area'],'Universal')
         self.assertEqual(units[0]['vat'],'unknown')
         with self.assertRaisesRegex(collectors.SourceError,'Conflicting'):
             collectors.parse_domenica(html+'<script>key:"101",description:"Price: €390.000"</script>',SOURCE)

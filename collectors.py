@@ -148,6 +148,7 @@ def field(items, name):
 def parse_unit(html, source):
     items = lines(Document(html).root)
     ref = field(items, 'Property ID')
+    items = items[items.index('Property ID'):]
     price = money(field(items, 'Price'))
     size_text = field(items, 'Property Size')
     size = float(re.search(r'[\d.]+', size_text).group())
@@ -200,12 +201,19 @@ def parse_domenica(html, source):
     """Match explicit available-unit cards to public page pricing data; no JS execution."""
     doc = Document(html)
     items = lines(doc.root)
+    # Navigation also contains "Location". Read only the project-details block.
+    starts = [i for i, value in enumerate(items[:-1]) if value == 'Status' and items[i+1] in ('Available For Sale', 'Sold Out', 'Reserved')]
+    if len(starts) != 1:
+        raise SourceError('Unambiguous project-details block not found')
+    items = items[starts[0]:starts[0]+30]
     price_line = field(items, 'Price Range')
     lower = re.search(r'€\s*(\d+(?:\.\d+)?)\s*[kK]', price_line)
     price = float(lower.group(1))*1000 if lower else money(price_line)
     status = field(items, 'Status')
     stage = field(items, 'Construction Stage')
     area = field(items, 'Location').replace(', Pafos', '').replace(', Paphos', '')
+    if source.get('expected_area') and area.casefold() != source['expected_area'].casefold():
+        raise SourceError('Project area changed or was not parsed safely')
     project = {'id': source['id'], 'name': source['project'], 'area': area, 'developer': 'Domenica Group',
                'price': price, 'price_basis': 'lower bound of project price range; not a unit quote',
                'vat': 'unknown', 'stage': 'Developer reports: '+stage+' · approval/progress independently unverified',

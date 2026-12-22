@@ -1,15 +1,106 @@
 [
-  {"id":"cbc","name":"Central Bank of Cyprus","kind":"index","url":"https://www.centralbank.cy/en/publications/residential-property-price-indices","description":"Paphos quarterly apartment and house valuation indices. Checked daily; publications are quarterly."},
-  {"id":"cystat","name":"CYSTAT building permits","kind":"permits","url":"https://cystatdb.cystat.gov.cy/api/v1/en/8.CYSTAT-DB/Construction/Building%20Permits/1440010E.px","description":"Pafos district permitted dwelling units, monthly observations. Permits are not completions."},
-  {"id":"dls","name":"DLS sales-contract releases","kind":"releases","url":"https://portal.dls.moi.gov.cy/en/stats_category/enimerosi/statistika/politirion-engrafon/","description":"Watches publication links. No transaction prices or property-level sales inferred."},
-  {"id":"pafilia-plaza-2","name":"Pafilia Plaza · 2 bedroom","kind":"unit","url":"https://www.pafilia.com/properties/all/paphos/pafilia-plaza/2-bedroom-apartment/","area":"Kato Paphos","project":"Pafilia Plaza","description":"Developer-advertised unit A101. Property size basis is not independently verified."},
-  {"id":"pafilia-plaza-3","name":"Pafilia Plaza · 3 bedroom","kind":"unit","url":"https://www.pafilia.com/properties/all/paphos/pafilia-plaza/3-bedroom-apartment/","area":"Kato Paphos","project":"Pafilia Plaza","description":"Developer-advertised unit A501. Property size basis is not independently verified."},
-  {"id":"elysia-1","name":"Elysia Blu · 1 bedroom","kind":"unit","url":"https://www.pafilia.com/properties/all/paphos/elysia-blu/elysia-blu-1-bedroom/","area":"Kato Paphos","project":"Elysia Blu","description":"Developer-advertised unit. VAT and availability require confirmation."},
-  {"id":"pafilia-catalogue","name":"Pafilia public development catalogue","kind":"catalogue","url":"https://lp.pafilia.com/listings","description":"Paphos development offers and starting prices. Not individual unit prices or verified construction status."},
-  {"id":"lofos","name":"Lofos · Minthis","kind":"project","url":"https://www.pafilia.com/properties/all/paphos/lofos/","area":"Tsada / Minthis","description":"Project starting price; range covers multiple property types. New launch according to developer."},
-  {"id":"leptos-apollo","name":"Apollo Gardens · Leptos","kind":"reference","url":"https://www.leptosestates.com/project/apollo-gardens-at-neapolis/","area":"Neapolis","description":"Developer reference. Direct automated access returned HTTP 403 during setup; no bypass attempted."},
-  {"id":"leptos-belair","name":"Bel Air Gardens · Leptos","kind":"reference","url":"https://www.leptosestates.com/project/bel-air-gardens/","area":"Geroskipou","description":"Developer reference. Direct automated access returned HTTP 403 during setup; no bypass attempted."},
-  {"id":"eoa","name":"Paphos planning authority","kind":"reference","url":"https://eoap.org.cy/poleodomiki-adeiodotisi/","description":"Planning information reference. Not an open property-level permit feed; project approvals need verification."},
-  {"id":"domenica-riverside","name":"Riverside · Domenica","project":"Riverside","kind":"development_units","url":"https://domenicagroup.com/portfolio/riverside","description":"Developer project range, reported construction stage and available-unit cards matched to explicit unit prices in public page data. VAT unverified."},
-  {"id":"domenica-tamaris","name":"Tamaris · Domenica","project":"Tamaris","kind":"development_units","url":"https://domenicagroup.com/portfolio/tamaris-residences-paphos-city-center","description":"Developer project range, reported off-plan stage and available-unit cards matched to explicit unit prices in public page data. VAT unverified."}
+  {
+    "id": "cbc",
+    "name": "Central Bank of Cyprus",
+    "kind": "index",
+    "url": "https://www.centralbank.cy/en/publications/residential-property-price-indices",
+    "description": "Paphos quarterly apartment and house valuation indices. Checked daily; publications are quarterly."
+  },
+  {
+    "id": "cystat",
+    "name": "CYSTAT building permits",
+    "kind": "permits",
+    "url": "https://cystatdb.cystat.gov.cy/api/v1/en/8.CYSTAT-DB/Construction/Building%20Permits/1440010E.px",
+    "description": "Pafos district permitted dwelling units, monthly observations. Permits are not completions."
+  },
+  {
+    "id": "dls",
+    "name": "DLS sales-contract releases",
+    "kind": "releases",
+    "url": "https://portal.dls.moi.gov.cy/en/stats_category/enimerosi/statistika/politirion-engrafon/",
+    "description": "Watches publication links. No transaction prices or property-level sales inferred."
+  },
+  {
+    "id": "pafilia-plaza-2",
+    "name": "Pafilia Plaza · 2 bedroom",
+    "kind": "unit",
+    "url": "https://www.pafilia.com/properties/all/paphos/pafilia-plaza/2-bedroom-apartment/",
+    "area": "Kato Paphos",
+    "project": "Pafilia Plaza",
+    "description": "Developer-advertised unit A101. Property size basis is not independently verified."
+  },
+  {
+    "id": "pafilia-plaza-3",
+    "name": "Pafilia Plaza · 3 bedroom",
+    "kind": "unit",
+    "url": "https://www.pafilia.com/properties/all/paphos/pafilia-plaza/3-bedroom-apartment/",
+    "area": "Kato Paphos",
+    "project": "Pafilia Plaza",
+    "description": "Developer-advertised unit A501. Property size basis is not independently verified."
+  },
+  {
+    "id": "elysia-1",
+    "name": "Elysia Blu · 1 bedroom",
+    "kind": "unit",
+    "url": "https://www.pafilia.com/properties/all/paphos/elysia-blu/elysia-blu-1-bedroom/",
+    "area": "Kato Paphos",
+    "project": "Elysia Blu",
+    "description": "Developer-advertised unit. VAT and availability require confirmation."
+  },
+  {
+    "id": "pafilia-catalogue",
+    "name": "Pafilia public development catalogue",
+    "kind": "catalogue",
+    "url": "https://lp.pafilia.com/listings",
+    "description": "Paphos development offers and starting prices. Not individual unit prices or verified construction status."
+  },
+  {
+    "id": "lofos",
+    "name": "Lofos · Minthis",
+    "kind": "project",
+    "url": "https://www.pafilia.com/properties/all/paphos/lofos/",
+    "area": "Tsada / Minthis",
+    "description": "Project starting price; range covers multiple property types. New launch according to developer."
+  },
+  {
+    "id": "leptos-apollo",
+    "name": "Apollo Gardens · Leptos",
+    "kind": "reference",
+    "url": "https://www.leptosestates.com/project/apollo-gardens-at-neapolis/",
+    "area": "Neapolis",
+    "description": "Developer reference. Direct automated access returned HTTP 403 during setup; no bypass attempted."
+  },
+  {
+    "id": "leptos-belair",
+    "name": "Bel Air Gardens · Leptos",
+    "kind": "reference",
+    "url": "https://www.leptosestates.com/project/bel-air-gardens/",
+    "area": "Geroskipou",
+    "description": "Developer reference. Direct automated access returned HTTP 403 during setup; no bypass attempted."
+  },
+  {
+    "id": "eoa",
+    "name": "Paphos planning authority",
+    "kind": "reference",
+    "url": "https://eoap.org.cy/poleodomiki-adeiodotisi/",
+    "description": "Planning information reference. Not an open property-level permit feed; project approvals need verification."
+  },
+  {
+    "id": "domenica-riverside",
+    "name": "Riverside · Domenica",
+    "project": "Riverside",
+    "kind": "development_units",
+    "url": "https://domenicagroup.com/portfolio/riverside",
+    "description": "Developer project range, reported construction stage and available-unit cards matched to explicit unit prices in public page data. VAT unverified.",
+    "expected_area": "Universal"
+  },
+  {
+    "id": "domenica-tamaris",
+    "name": "Tamaris · Domenica",
+    "project": "Tamaris",
+    "kind": "development_units",
+    "url": "https://domenicagroup.com/portfolio/tamaris-residences-paphos-city-center",
+    "description": "Developer project range, reported off-plan stage and available-unit cards matched to explicit unit prices in public page data. VAT unverified.",
+    "expected_area": "City Centre"
+  }
 ]
